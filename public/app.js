@@ -6,7 +6,7 @@
 const D = window.LF;
 const $ = (s) => document.querySelector(s);
 
-const S = { niva: 0, i: 0, stjarnor: [0, 0, 0], fel: 0, klar: false, ljud: true, ratt: false };
+const S = { niva: 0, i: 0, stjarnor: [0, 0, 0], fel: 0, klar: false, ljud: true, ratt: false, tur: 0 };
 
 function tala(text) {
   if (!S.ljud || !text) return;
@@ -239,7 +239,7 @@ function visaPrickar() {
 
 function startaBild(tyst) {
   const u = uppgift();
-  S.fel = 0; S.klar = false; S.ratt = false;
+  S.fel = 0; S.klar = false; S.ratt = false; S.tur++;
   $('#fragText').textContent = u.q;
   $('#svarText').textContent = '';
   $('#svarText').className = '';
@@ -289,7 +289,7 @@ function tryck(k, b) {
     tala(u.bra);
     skicka('round_done', Math.round(((S.niva * 5 + S.i + 1) / D.ANTAL) * 100));
     visaPrickar();
-    setTimeout(function () { if (S.klar) stegaVidare(); }, 2400);
+    vidareNarRostenTystnat(2400);
     return;
   }
   S.fel += 1;
@@ -310,7 +310,15 @@ function tryck(k, b) {
   const ratt = document.querySelector('.svar[data-k="' + u.ratt + '"]');
   if (ratt) ratt.classList.add('pulse');
   visaPrickar();
-  setTimeout(function () { if (S.klar) stegaVidare(); }, 2800);
+  vidareNarRostenTystnat(2800);
+}
+
+/* vidare först när rösten har läst klart – och bara om barnet är kvar på samma uppgift */
+function vidareNarRostenTystnat(paus) {
+  const tur = S.tur;
+  setTimeout(function () {
+    window.__rostNar(function () { if (S.klar && S.tur === tur && $('#ruta').hidden) stegaVidare(); });
+  }, paus);
 }
 
 function stegaVidare() {
