@@ -5,8 +5,8 @@
 <title>Trafikvägen – gå säkert i trafiken, samhällskunskap åk 1–3</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="skolappar:kotten" content="top-left">
-<meta name="skolappar:version" content="2">
-<meta name="skolappar:updated" content="2026-12-08">
+<meta name="skolappar:version" content="3">
+<meta name="skolappar:updated" content="2026-12-13">
 <meta name="description" content="Trafikvägen: hjälp Kotten att ta sig fram säkert. Övergångsställe, trafikljus, trottoar, lekplats, reflex, cykellyse och hjälm. Samhällskunskap åk 1–3, frågorna läses upp med förinspelad röst.">
 <meta name="theme-color" content="#FBF3EA">
 <meta property="og:title" content="Trafikvägen – gå säkert i trafiken">
@@ -31,10 +31,10 @@
       <h2>För dig som är vuxen</h2>
       <p><strong>Lgr22, samhällskunskap åk 1–3:</strong> ”Trafikregler och hur man beter sig i trafiken på ett säkert sätt.” (SH.1-3.1.5)</p>
       <p>Appen tränar säkerhet i trafiken i tre nivåer med fem frågor i varje: först att gå över gatan (övergångsställe, stanna och titta, möta förarens blick, röd och grön gubbe, skymd sikt vid buss), sedan att vara nära vägen (bollen på gatan, trottoar, vänster sida där du möter trafiken, lekplats, mellan parkerade bilar) och sist att synas (reflex, mörka kläder, var reflexen sitter, cykellyse och cykelhjälm). Varje svar följs av en förklaring som skrivs och läses upp.</p>
-      <p>Alla bilder ritas i koden – inga foton, inga figurer från andra. Frågorna läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Inga konton, ingen reklam, inga länkar ut och inga uppgifter om barn.</p>
+      <p>Bilderna ritas i koden, en till varje fråga, och Kotten är Skolappars egen figur. Frågorna läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Inga konton, ingen reklam, inga länkar ut och inga uppgifter om barn.</p>
       <p class="rost">Röst: omni (Shipholms rösttjänst). Fakta: Trafikverket, ”Säkerhet för gående”, och NTF.</p>
     </div>
-    <p class="version">Version 2 · uppdaterad 2026-12-10</p>
+    <p class="version">Version 3 · uppdaterad 2026-12-13</p>
   </div>
 </div>
 
@@ -48,8 +48,7 @@
 <main id="spel" hidden>
   <p id="fragText" aria-live="polite"></p>
   <div id="scen">
-    <canvas id="duk" role="img" aria-label="Tecknad bild: en gata med övergångsställe, trafikljus och en bil"></canvas>
-    <div id="kotte" aria-hidden="true"></div>
+    <canvas id="duk" role="img" aria-label="Tecknad bild av frågan"></canvas>
   </div>
   <div id="svar"></div>
   <p id="svarText" aria-live="polite"></p>
@@ -67,6 +66,7 @@
 <script src="ljud/lines.js"></script>
 <script src="ljud/rosten.js"></script>
 <script src="data.js"></script>
+<script src="scen.js"></script>
 <script src="app.js"></script>
 <script src="https://www.skolappar.org/kotten.js" defer></script>
 </body>

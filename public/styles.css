@@ -21,7 +21,7 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer}
 /* ---------- startskärm ---------- */
 #startskarm{position:fixed;inset:0;display:grid;place-items:center;background:var(--papper);z-index:50;overflow:auto;padding:16px}
 .startinre{max-width:680px;width:100%;text-align:center;padding:8px 4px 20px}
-#startkotte svg{width:104px;height:104px;display:block;margin:0 auto 4px}
+#startkotte img{width:104px;height:104px;display:block;margin:0 auto 4px}
 h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
 .starttext{font-size:1.05rem;line-height:1.5;color:var(--ink);margin:.5rem 0;text-align:left}
 .starttext.liten{color:var(--damp);font-size:.95rem;text-align:center}
@@ -48,9 +48,6 @@ h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
 #fragText{font-size:1.35rem;line-height:1.35;margin:2px 0 0;font-weight:600;max-width:980px}
 #scen{flex:1 1 auto;position:relative;min-height:150px;background:var(--vatten);border:2px solid var(--kant);border-radius:16px;overflow:hidden}
 #duk{display:block;width:100%;height:100%}
-#kotte{position:absolute;width:54px;height:54px;right:8px;bottom:6px;pointer-events:none}
-#kotte svg{width:100%;height:100%;display:block}
-#kotte.hopp{animation:hopp .28s ease}
 @keyframes hopp{0%,100%{margin-top:0}45%{margin-top:-14px}}
 
 #svar{display:flex;gap:10px;flex:0 0 auto}
@@ -70,20 +67,19 @@ h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
 /* ---------- slutruta ---------- */
 #ruta{position:fixed;inset:0;background:var(--papper);display:grid;place-items:center;z-index:60;padding:20px}
 .ruteinre{text-align:center;max-width:520px}
-#rutaKotte svg{width:96px;height:96px;margin:0 auto 8px}
+#rutaKotte img{width:96px;height:96px;margin:0 auto 8px}
 #rutaText{font-size:1.35rem;font-weight:700;margin:.4rem 0}
 #rutaSiffra{font-size:1.1rem;color:var(--damp);margin-bottom:14px}
 #rutaKnapp{min-height:64px;min-width:200px;font-size:1.5rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:16px;padding:14px 30px}
 
 @media (prefers-reduced-motion: reduce){
-  #kotte.hopp{animation:none}
+
   .svar.pulse{animation:none;border-color:var(--guld);border-width:5px}
   .svar.felval{animation:none}
 }
 @media (max-width:700px){
   #fragText{font-size:1.08rem}
   #scen{min-height:130px}
-  #kotte{width:42px;height:42px}
   #svar{flex-direction:column;gap:8px}
   .svar{min-height:58px;font-size:1.05rem;padding:8px 10px}
 }
